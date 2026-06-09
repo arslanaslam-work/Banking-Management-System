@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Reports & Analytics</h2>
+</div>
+
+<div class="report-total mb-4">
+    <h5>Total Bank Balance</h5>
+    <h2>Rs. {{ "{:,.2f}".format(total_balance) }}</h2>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="report-card-title">Transaction Summary</h5>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Total (Rs.)</th>
+                            <th>Count</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for txn in txn_summary %}
+                        <tr>
+                            <td><strong>{{ txn._id | capitalize }}</strong></td>
+                            <td>{{ "{:,.2f}".format(txn.total_amount) }}</td>
+                            <td>{{ txn.count }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="report-card-title">Top 3 Accounts by Balance</h5>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Account No.</th>
+                            <th>Type</th>
+                            <th>Balance (Rs.)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for acc in top_accounts %}
+                        <tr>
+                            <td><strong>{{ acc.account_number }}</strong></td>
+                            <td>{{ acc.account_type | capitalize }}</td>
+                            <td><strong style="color: var(--success);">{{ "{:,.2f}".format(acc.balance) }}</strong></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

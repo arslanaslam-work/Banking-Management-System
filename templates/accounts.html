@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Accounts</h2>
+    <a href="/accounts/add" class="btn btn-primary">+ Create Account</a>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<div class="table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Account No.</th>
+                <th>Customer</th>
+                <th>Type</th>
+                <th>Balance (Rs.)</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for account in accounts %}
+            <tr>
+                <td><strong>{{ account.account_number }}</strong></td>
+                <td>{{ account.customer_name }}</td>
+                <td>{{ account.account_type | capitalize }}</td>
+                <td><strong style="color: var(--success);">{{ "{:,.2f}".format(account.balance) }}</strong></td>
+                <td>
+                    <span class="badge bg-{{ 'success' if account.status == 'active' else 'secondary' }}">
+                        {{ account.status | capitalize }}
+                    </span>
+                </td>
+                <td>
+                    <a href="/accounts/delete/{{ account._id }}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

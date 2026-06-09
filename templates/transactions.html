@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Transactions</h2>
+    <div class="txn-actions">
+        <a href="/transactions/deposit" class="btn btn-success">Deposit</a>
+        <a href="/transactions/withdraw" class="btn btn-warning">Withdraw</a>
+        <a href="/transactions/transfer" class="btn btn-info">Transfer</a>
+    </div>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<div class="table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>TXN ID</th>
+                <th>Account</th>
+                <th>Type</th>
+                <th>Amount (Rs.)</th>
+                <th>To Account</th>
+                <th>Description</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for txn in transactions %}
+            <tr>
+                <td><strong>{{ txn.transaction_id }}</strong></td>
+                <td>{{ txn.account_number }}</td>
+                <td>
+                    <span class="badge bg-{{ 'success' if txn.transaction_type == 'deposit' else 'danger' if txn.transaction_type == 'withdrawal' else 'info' }}">
+                        {{ txn.transaction_type | capitalize }}
+                    </span>
+                </td>
+                <td><strong>{{ "{:,.2f}".format(txn.amount) }}</strong></td>
+                <td>{{ txn.to_account_number if txn.to_account_id else "—" }}</td>
+                <td>{{ txn.description }}</td>
+                <td>{{ txn.timestamp.strftime("%d %b %Y, %H:%M") }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

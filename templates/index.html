@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="text-center mb-4">
+    <div class="hero-logo">
+        <span class="logo-icon">HR</span>
+        <span class="logo-text">HR <span>Banking</span></span>
+    </div>
+</div>
+
+<div class="page-header">
+    <h2>Dashboard Overview</h2>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="stat-card card-blue">
+            <div class="stat-icon">👤</div>
+            <div class="stat-value">{{ total_customers }}</div>
+            <div class="stat-label">Total Customers</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card card-green">
+            <div class="stat-icon">🏦</div>
+            <div class="stat-value">{{ total_accounts }}</div>
+            <div class="stat-label">Total Accounts</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card card-gold">
+            <div class="stat-icon">📊</div>
+            <div class="stat-value">{{ total_transactions }}</div>
+            <div class="stat-label">Total Transactions</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
